@@ -22,6 +22,7 @@ import content_uz as CONTENT_UZ
 # language: (content module, folder for its pages). The Uzbek pages live in uz/ and use the same img/, assets/ and files/.
 LANGS = {"en": (CONTENT_EN, ""), "uz": (CONTENT_UZ, "uz")}
 SITE_URL = "https://uzbekistantrek.com/"
+SOCIAL_CARD = "brand/social-card.png"   # the link preview image for every page (shared/social_card.py)
 CURRENT_PAGE = "index.html"   # set by main() for the page being built
 
 
@@ -745,10 +746,26 @@ def head(title=None, desc=None):
     page = "" if CURRENT_PAGE == "index.html" else CURRENT_PAGE
     alts = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE_URL}{f}{page}">\n'
                    for h, f in (("en", ""), ("uz", "uz/"), ("x-default", "")))
+    url = f'{SITE_URL}{"uz/" if LANG == "uz" else ""}{page}'
+    # the home page's preview title is the banner headline; its <title> stays the site name
+    og_title = HERO["title"] if CURRENT_PAGE == "index.html" else title
+    # Link previews (LinkedIn, WhatsApp, Telegram, ...): the banner-style card from shared/social_card.py, not a photo of people
+    og = (f'<link rel="canonical" href="{url}">\n'
+          f'<meta property="og:type" content="website">\n'
+          f'<meta property="og:site_name" content="{SITE["name"]}">\n'
+          f'<meta property="og:title" content="{html.escape(og_title)}">\n'
+          f'<meta property="og:description" content="{html.escape(desc)}">\n'
+          f'<meta property="og:url" content="{url}">\n'
+          f'<meta property="og:locale" content="{"uz_UZ" if LANG == "uz" else "en_US"}">\n'
+          f'<meta property="og:image" content="{SITE_URL}{SOCIAL_CARD}">\n'
+          f'<meta property="og:image:type" content="image/png">\n'
+          f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+          f'<meta property="og:image:alt" content="{html.escape(HERO["title"])}. uzbekistantrek.com">\n'
+          f'<meta name="twitter:card" content="summary_large_image">\n')
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{desc}">
-{alts}
+{alts}{og}
 <link rel="icon" href="data:image/svg+xml,{logos.star_mark(YELLOW, NAVY).replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
