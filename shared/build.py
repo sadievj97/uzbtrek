@@ -747,18 +747,20 @@ def head(title=None, desc=None):
     alts = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE_URL}{f}{page}">\n'
                    for h, f in (("en", ""), ("uz", "uz/"), ("x-default", "")))
     url = f'{SITE_URL}{"uz/" if LANG == "uz" else ""}{page}'
-    # Link previews (LinkedIn, WhatsApp, Telegram, ...): the neutral card from shared/social_card.py, not a photo of people
+    # the home page's preview title is the banner headline; its <title> stays the site name
+    og_title = HERO["title"] if CURRENT_PAGE == "index.html" else title
+    # Link previews (LinkedIn, WhatsApp, Telegram, ...): the banner-style card from shared/social_card.py, not a photo of people
     og = (f'<link rel="canonical" href="{url}">\n'
           f'<meta property="og:type" content="website">\n'
           f'<meta property="og:site_name" content="{SITE["name"]}">\n'
-          f'<meta property="og:title" content="{html.escape(title)}">\n'
+          f'<meta property="og:title" content="{html.escape(og_title)}">\n'
           f'<meta property="og:description" content="{html.escape(desc)}">\n'
           f'<meta property="og:url" content="{url}">\n'
           f'<meta property="og:locale" content="{"uz_UZ" if LANG == "uz" else "en_US"}">\n'
           f'<meta property="og:image" content="{SITE_URL}{SOCIAL_CARD}">\n'
           f'<meta property="og:image:type" content="image/png">\n'
           f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-          f'<meta property="og:image:alt" content="{SITE["name"]}">\n'
+          f'<meta property="og:image:alt" content="{html.escape(HERO["title"])}. uzbekistantrek.com">\n'
           f'<meta name="twitter:card" content="summary_large_image">\n')
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">

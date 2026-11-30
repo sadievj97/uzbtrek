@@ -33,6 +33,7 @@ R=[
  ('home','who can join: undergraduates too', r'Who can join\? Undergraduate and graduate students, fellows and postdocs', True),
  # the owner, Nov 2026: a neutral link preview image (LinkedIn and others), the logo card, on every page
  ('any','link preview image', r'<meta property="og:image" content="https://uzbekistantrek\.com/brand/social-card\.png">', 'raw'),
+ ('home','home preview title is the banner headline', r'<meta property="og:title" content="Become an Uzbekistan Trek Ambassador">', 'raw'),
  ('uz-any','link preview image (uz)', r'<meta property="og:image" content="https://uzbekistantrek\.com/brand/social-card\.png">', 'raw'),
  # the owner, Nov 2026: ambassadors and travelers must be 18 or older
  ('home','apply: 18 or older', r'Who can apply .*You must be 18 or older', True),

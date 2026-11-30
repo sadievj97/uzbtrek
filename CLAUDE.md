@@ -16,7 +16,7 @@ Static site for uzbekistantrek.com. The home page leads with the ambassador prog
 - `worker/telegram-relay.js` is the Cloudflare Worker. GitHub does not deploy it: after changing it, tell the owner to paste it into the Worker in Cloudflare and deploy.
 - `assets/trek.js` and `assets/motion.js` show a few words of their own; they pick English or Uzbek from `<html lang>`.
 - `img/` holds only the photos the site uses. To add one, put a `.webp` (about 2000 px on the long side) in `img/` and add its entry to `shared/photos.json`.
-- Link previews (LinkedIn, WhatsApp, Telegram): every page names `brand/social-card.png` as its Open Graph image, a neutral logo card on navy with no people (the owner, Nov 2026). `shared/social_card.py` writes `brand/social-card.svg`; render it to the 1200 x 630 PNG in a browser. Keep the logo and text inside the central square, as LinkedIn crops to a square.
+- Link previews (LinkedIn, WhatsApp, Telegram): every page names `brand/social-card.png` as its Open Graph image, a card like the home page banner (label, headline with the white "Uzbekistan Trek", and uzbekistantrek.com under it) with no photo of people (the owner, Nov 2026). The home page's preview title is the banner headline. `shared/social_card.py` writes `brand/social-card.svg`; render it to the 1200 x 630 PNG in a browser. Keep everything inside the central square, as LinkedIn crops to a square.
 - `files/` holds downloads linked from the site, such as the Harvard 2027 brochure next to the WhatsApp sample. In those files, prices show as [$X] and personal emails are removed (true redaction, not a box over the text).
 - To look at the pages, run `python3 -m http.server 8000` in the repository root and open http://localhost:8000.
 
