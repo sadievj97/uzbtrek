@@ -31,6 +31,9 @@ R=[
  # the owner, Nov 2026: undergraduates are welcome too, as ambassadors and as travelers
  ('home','who can apply', r'Uzbek undergraduate and graduate students, fellows and postdocs at universities outside Uzbekistan', True),
  ('home','who can join: undergraduates too', r'Who can join\? Undergraduate and graduate students, fellows and postdocs', True),
+ # the owner, Nov 2026: a neutral link preview image (LinkedIn and others), the logo card, on every page
+ ('any','link preview image', r'<meta property="og:image" content="https://uzbekistantrek\.com/brand/social-card\.png">', 'raw'),
+ ('uz-any','link preview image (uz)', r'<meta property="og:image" content="https://uzbekistantrek\.com/brand/social-card\.png">', 'raw'),
  # the owner, Nov 2026: ambassadors and travelers must be 18 or older
  ('home','apply: 18 or older', r'Who can apply .*You must be 18 or older', True),
  ('home','who can join: 18 or older', r'Every traveler must be 18 or older', True),
@@ -252,7 +255,10 @@ def main():
     if not 0 <= i < j:
         fails += 1
         print("FAIL uz/founder.html: government must come before the private sector")
-    print(f"{len(R) + 8} requirement checks, {fails} failed")
+    if not os.path.exists(os.path.join(SITE_ROOT, "brand", "social-card.png")):
+        fails += 1
+        print("FAIL brand/social-card.png is missing (the link preview image; see shared/social_card.py)")
+    print(f"{len(R) + 9} requirement checks, {fails} failed")
     sys.exit(1 if fails else 0)
 
 
